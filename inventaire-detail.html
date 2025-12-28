@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détail équipement – Energy'Lab</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Styles spécifiques à la page détail, si besoin */
+        .detail-wrapper {
+            max-width: 960px;
+            margin: 2rem auto;
+        }
+        .detail-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(15,23,42,0.08);
+            padding: 1.75rem 2rem;
+        }
+        .detail-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.3rem;
+        }
+        .detail-subtitle {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .detail-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.75rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .detail-meta-item {
+            font-size: 0.9rem;
+        }
+        .detail-meta-label {
+            font-weight: 600;
+            color: #4b5563;
+        }
+        .detail-meta-value {
+            color: #111827;
+        }
+        .detail-section-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin: 1.25rem 0 0.5rem;
+        }
+        .detail-doc-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        .detail-fiche a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .detail-fiche a:hover {
+            text-decoration: underline;
+        }
+        .detail-image-block {
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .detail-image-block img {
+            max-width: 100%;
+            max-height: 320px;
+            border-radius: 8px;
+            object-fit: contain;
+            border: 1px solid #e5e7eb;
+        }
+        .badge-etat {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.1rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge-ok {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .badge-warn {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .badge-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .detail-error {
+            max-width: 960px;
+            margin: 2rem auto;
+            color: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="brand">EPF – Energy'Lab (projet étudiant)</div>
+    <div><a href="index.html">Accueil</a></div>
+</div>
+
+<header class="site-header">
+    <div class="site-header-inner">
+        <div class="logo-title logo-title-double">
+            <img src="img/logo-epf.png" alt="Logo EPF" class="logo-epf">
+            <div class="logo-center-text">
+                <div class="logo-text-main">Energy'Lab</div>
+                <div class="logo-text-sub">Plateforme technologique – Inventaire</div>
+            </div>
+            <img src="img/logo-energylab.jpg" alt="Logo Energy Lab" class="logo-energylab">
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html">Présentation</a>
+            <a href="plan3d.html">Plan 3D</a>
+            <a href="inventaire.html" class="active">Inventaire</a>
+            <a href="capteurs.html">Capteurs</a>
+            <a href="erreurs.html">Erreurs</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-wrapper">
+    <div class="breadcrumb">
+        <a href="index.html">Accueil</a> &gt;
+        <a href="inventaire.html">Inventaire</a> &gt;
+        Détail d’un équipement
+    </div>
+
+    <div id="detail-error" class="detail-error" style="display:none;"></div>
+
+    <section class="detail-wrapper">
+        <article id="detail-card" class="detail-card">
+            <!-- Contenu rempli en JS -->
+            Chargement des informations…
+        </article>
+    </section>
+</main>
+
+<footer id="contact-footer" class="site-footer">
+    <div class="page-wrapper">
+        <p>
+            Cette page affiche le détail d’un équipement de l’Energy'Lab.
+        </p>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        const idxStr = params.get("idx");
+        const detailCard = document.getElementById("detail-card");
+        const errorDiv   = document.getElementById("detail-error");
+
+        if (!idxStr || isNaN(parseInt(idxStr, 10))) {
+            errorDiv.style.display = "block";
+            errorDiv.textContent = "Identifiant d'équipement invalide.";
+            detailCard.style.display = "none";
+            return;
+        }
+
+        const idx = parseInt(idxStr, 10);
+
+        fetch("data/inventaire_light.json")  // même fichier que sur la page principale
+            .then(res => {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.json();
+            })
+            .then(json => {
+                if (!Array.isArray(json) || idx < 0 || idx >= json.length) {
+                    throw new Error("Index hors limites");
+                }
+
+                const item = json[idx];
+                renderDetail(item);
+            })
+            .catch(err => {
+                console.error("[inventaire-detail] Erreur :", err);
+                errorDiv.style.display = "block";
+                errorDiv.textContent = "Impossible de charger les informations de l’équipement.";
+                detailCard.style.display = "none";
+            });
+
+        function renderDetail(item) {
+            errorDiv.style.display = "none";
+            detailCard.style.display = "block";
+
+            const categorie   = item["Catégorie"] || item["Categorie"] || "";
+            const sousCat     = item["Sous-catégorie"] || "";
+            const typeEquip   = item["Type équipement"] || "";
+            const marque      = item["Marque"] || "";
+            const modele      = item["Modèle"] || "";
+            const localisation = item["Localisation"] || "";
+            const etat        = item["Etat"] || "";
+            const quantite    = item["Quantité"] || "";
+            const fiche       = item["Fiche"] || "";
+            const doc         = item["Documentation"] || "";
+            const imageUrl    = item["Image"] || "";
+
+            const title = (typeEquip || "") +
+                ((marque || modele) ? " – " : "") +
+                (marque || "") +
+                (modele ? " " + modele : "");
+
+            // Construction DOM (sans innerHTML dangereux)
+            detailCard.innerHTML = "";
+
+            const h1 = document.createElement("h1");
+            h1.className = "detail-title";
+            h1.textContent = title || "Équipement";
+
+            const subtitle = document.createElement("div");
+            subtitle.className = "detail-subtitle";
+            subtitle.textContent = [
+                categorie || null,
+                sousCat || null
+            ].filter(Boolean).join(" · ");
+
+            const metaGrid = document.createElement("div");
+            metaGrid.className = "detail-meta-grid";
+
+            function addMeta(label, valueNode) {
+                const itemDiv = document.createElement("div");
+                itemDiv.className = "detail-meta-item";
+                const lab = document.createElement("div");
+                lab.className = "detail-meta-label";
+                lab.textContent = label;
+                const val = document.createElement("div");
+                val.className = "detail-meta-value";
+                if (valueNode instanceof Node) {
+                    val.appendChild(valueNode);
+                } else {
+                    val.textContent = valueNode || "-";
+                }
+                itemDiv.appendChild(lab);
+                itemDiv.appendChild(val);
+                metaGrid.appendChild(itemDiv);
+            }
+
+            addMeta("Type", typeEquip);
+            addMeta("Marque / Modèle", (marque + " " + modele).trim());
+            addMeta("Localisation", localisation);
+            addMeta("Quantité", quantite || "-");
+
+            // Badge état
+            const badge = document.createElement("span");
+            badge.className = "badge-etat";
+            const etatLower = etat.toLowerCase();
+            if (etatLower && etatLower.includes("fonctionnel") && !etatLower.includes("non")) {
+                badge.classList.add("badge-ok");
+            } else if (etatLower.includes("installé") || etatLower.includes("en cours") || etatLower.includes("pas installé")) {
+                badge.classList.add("badge-warn");
+            } else if (etatLower) {
+                badge.classList.add("badge-error");
+            }
+            badge.textContent = etat || "-";
+            addMeta("État", badge);
+
+            detailCard.appendChild(h1);
+            detailCard.appendChild(subtitle);
+            detailCard.appendChild(metaGrid);
+
+            // Image
+            if (imageUrl) {
+                const sectionTitleImg = document.createElement("div");
+                sectionTitleImg.className = "detail-section-title";
+                sectionTitleImg.textContent = "Image";
+                detailCard.appendChild(sectionTitleImg);
+
+                const imgBlock = document.createElement("div");
+                imgBlock.className = "detail-image-block";
+
+                const img = document.createElement("img");
+                img.src = imageUrl;
+                img.alt = "Image équipement";
+                imgBlock.appendChild(img);
+
+                detailCard.appendChild(imgBlock);
+            }
+
+            // Fiche technique
+            if (fiche) {
+                const sectionTitleFiche = document.createElement("div");
+                sectionTitleFiche.className = "detail-section-title";
+                sectionTitleFiche.textContent = "Fiche technique";
+                detailCard.appendChild(sectionTitleFiche);
+
+                const ficheDiv = document.createElement("div");
+                ficheDiv.className = "detail-fiche";
+
+                const a = document.createElement("a");
+                a.href = fiche;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.textContent = "Ouvrir la fiche technique";
+                ficheDiv.appendChild(a);
+
+                detailCard.appendChild(ficheDiv);
+            }
+
+            // Documentation
+            if (doc) {
+                const sectionTitleDoc = document.createElement("div");
+                sectionTitleDoc.className = "detail-section-title";
+                sectionTitleDoc.textContent = "Documentation";
+                detailCard.appendChild(sectionTitleDoc);
+
+                const docDiv = document.createElement("div");
+                docDiv.className = "detail-doc-text";
+                docDiv.textContent = doc;
+
+                detailCard.appendChild(docDiv);
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

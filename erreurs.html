@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Energy'Lab – Erreurs capteurs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="brand">EPF – Energy'Lab (projet étudiant)</div>
+    <div><a href="#contact-footer">Contact</a></div>
+</div>
+
+<header class="site-header">
+    <div class="site-header-inner">
+        <div class="logo-title logo-title-double">
+            <img src="img/logo-epf.png" alt="Logo EPF" class="logo-epf">
+            <div class="logo-center-text">
+                <div class="logo-text-main">Energy'Lab</div>
+                <div class="logo-text-sub">Plateforme technologique – Projet de suivi</div>
+            </div>
+            <img src="img/logo-energylab.jpg" alt="Logo Energy Lab" class="logo-energylab">
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html">Présentation</a>
+            <a href="plan3d.html">Plan 3D</a>
+            <a href="inventaire.html">Inventaire</a>
+            <a href="capteurs.html">Capteurs</a>
+            <a href="erreurs.html" class="active">Erreurs</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-wrapper">
+    <div class="breadcrumb">
+        <a href="index.html">Accueil</a> &gt; Erreurs capteurs
+    </div>
+
+    <section class="hero">
+        <div class="hero-tag">Supervision</div>
+        <div class="hero-title">Historique des erreurs de capteurs</div>
+        <div class="hero-meta"><br></div>
+    </section>
+
+    <article class="article">
+        <h2>Filtrer les erreurs</h2>
+
+        <!-- FILTRES ERREURS -->
+        <div class="filter-bar filter-bar-erreurs">
+
+            <div class="filter-group">
+                <label for="periode-erreurs">Période</label>
+                <select id="periode-erreurs">
+                    <option value="24h">24 dernières heures</option>
+                    <option value="7j">7 derniers jours</option>
+                    <option value="30j">30 derniers jours</option>
+                    <option value="annee">Année en cours</option>
+                    <option value="all" selected>Toutes les dates</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="search-erreurs">Recherche (ID / salle / type)</label>
+                <input id="search-erreurs" type="text" placeholder="Filtrer...">
+            </div>
+
+            <div class="filter-group">
+                <label for="filtre-salle-erreurs">Salle / capteur</label>
+                <select id="filtre-salle-erreurs">
+                    <option value="all">Toutes les salles / capteurs</option>
+                    <!-- Options ajoutées automatiquement à partir de /api/errors -->
+                </select>
+            </div>
+        </div>
+
+        <div class="table-block">
+            <table id="table-erreurs">
+                <thead>
+                    <tr>
+                        <th>Date / heure</th>
+                        <th>ID capteur</th>
+                        <th>Nom / salle</th>
+                        <th>Type d'erreur</th>
+                        <th>Détail</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Lignes générées dynamiquement via js/erreurs.js -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Barre export + pagination -->
+        <div class="list-footer-bar">
+            <button id="export-erreurs-csv" class="btn-secondary">
+                Exporter les erreurs filtrées (CSV)
+            </button>
+
+            <div id="pagination-erreurs" class="pagination-bar">
+                <button id="prev-page-erreurs" class="btn-secondary">Précédent</button>
+                <span id="page-info-erreurs">Page 1 / 1</span>
+                <button id="next-page-erreurs" class="btn-secondary">Suivant</button>
+            </div>
+        </div>
+
+        <p class="helper-text">
+            Si plus de 10 erreurs correspondent aux filtres, elles sont réparties sur plusieurs pages.
+        </p>
+    </article>
+</main>
+
+<footer id="contact-footer" class="site-footer">
+    <div class="page-wrapper">
+        <p>
+            <!-- Contact / mentions si besoin -->
+        </p>
+    </div>
+</footer>
+
+<!-- Ton script lit /api/errors (Node-RED sur 1880) -->
+<script type="module" src="js/erreurs.js"></script>
+
+</body>
+</html>

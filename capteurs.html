@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Energy'Lab – Capteurs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="brand">EPF – Energy'Lab (projet étudiant)</div>
+    <div><a href="#contact-footer">Contact</a></div>
+</div>
+
+<header class="site-header">
+    <div class="site-header-inner">
+        <div class="logo-title logo-title-double">
+            <img src="img/logo-epf.png" alt="Logo EPF" class="logo-epf">
+            <div class="logo-center-text">
+                <div class="logo-text-main">Energy'Lab</div>
+                <div class="logo-text-sub">Plateforme technologique – Projet de suivi</div>
+            </div>
+            <img src="img/logo-energylab.jpg" alt="Logo Energy Lab" class="logo-energylab">
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html">Présentation</a>
+            <a href="plan3d.html">Plan 3D</a>
+            <a href="inventaire.html">Inventaire</a>
+            <a href="capteurs.html" class="active">Capteurs</a>
+            <a href="erreurs.html">Erreurs</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-wrapper">
+    <div class="breadcrumb">
+        <a href="index.html">Accueil</a> &gt; Capteurs
+    </div>
+
+    <section class="hero">
+        <div class="hero-tag">Mesures</div>
+        <div class="hero-title">Capteurs et valeurs actuelles</div>
+        <div class="hero-meta"><br></div>
+    </section>
+
+    <article class="article">
+        <h2>Liste des capteurs</h2>
+
+
+        <!-- FILTRES TABLEAU CAPTEURS -->
+        <div class="filter-bar filter-bar-capteurs">
+            <div class="filter-group">
+                <label for="search-capteurs">Recherche (ID / nom / salle / type)</label>
+                <input id="search-capteurs" type="text" placeholder="Filtrer...">
+            </div>
+
+            <div class="filter-group">
+                <label for="table-room-filter">Projet</label>
+                <select id="table-room-filter">
+                    <option value="all">Tous les projets</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="table-unit-filter">Unité</label>
+                <select id="table-unit-filter">
+                    <option value="all">Toutes les unités</option>
+                </select>
+            </div>
+
+
+        </div>
+
+        <div class="table-block">
+            <table id="table-capteurs">
+                <thead>
+                    <tr>
+                        <th>Sélection</th>
+                        <th>ID capteur</th>
+                        <th>Nom</th>
+                        <th>Salle / projet</th>
+                        <th>Type</th>
+                        <th>Dernière valeur</th>
+                        <th>Unité</th>
+                        <th>État</th>
+                        <th>Dernière mise à jour</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rempli dynamiquement via js/capteurs.js -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="list-footer-bar">
+            <button id="export-capteurs-csv" class="btn-secondary">
+                Exporter les capteurs filtrés (CSV)
+            </button>
+
+            <button id="compare-sensors" class="btn-secondary">
+                Comparer les capteurs sélectionnés
+            </button>
+
+            <div id="pagination-capteurs" class="pagination-bar">
+                <button id="prev-page-capteurs" class="btn-secondary">Précédent</button>
+                <span>
+                    Page
+                    <input id="page-number-capteurs" type="number" value="1" min="1" style="width:4rem;">
+                    <span id="page-info-capteurs">/ 1</span>
+                </span>
+                <button id="next-page-capteurs" class="btn-secondary">Suivant</button>
+            </div>
+        </div>
+
+        <p class="helper-text">
+            Si plus de 10 capteurs correspondent aux filtres, ils sont répartis sur plusieurs pages.
+            Cliquez sur une ligne pour ouvrir le détail du capteur.
+        </p>
+    </article>
+</main>
+
+<footer id="contact-footer" class="site-footer">
+    <div class="page-wrapper">
+        <p></p>
+    </div>
+</footer>
+
+<script type="module" src="js/capteurs.js"></script>
+
+</body>
+</html>

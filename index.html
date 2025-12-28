@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Energy'Lab – Présentation du projet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="brand">EPF – Energy'Lab (projet étudiant)</div>
+    <div>
+        <a href="#contact-footer">Contact</a>
+    </div>
+</div>
+
+<header class="site-header">
+    <div class="site-header-inner">
+
+        <!-- Bloc logos + titre unifié -->
+        <div class="logo-title logo-title-double">
+            <!-- Logo gauche -->
+            <img src="img/logo-epf.png" 
+                 alt="Logo EPF"
+                 class="logo-epf">
+
+            <!-- Texte centré -->
+            <div class="logo-center-text">
+                <div class="logo-text-main">
+                    Energy'Lab
+                </div>
+                <div class="logo-text-sub">
+                    Plateforme technologique – Projet de suivi
+                </div>
+            </div>
+
+            <!-- Logo droit -->
+            <img src="img/logo-energylab.jpg"
+                 alt="Logo Energy Lab"
+                 class="logo-energylab">
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html" class="active">Présentation</a>
+            <a href="plan3d.html">Plan 3D</a>
+            <a href="inventaire.html">Inventaire</a>
+            <a href="capteurs.html">Capteurs</a>
+            <a href="erreurs.html">Erreurs</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-wrapper">
+    <div class="breadcrumb">
+        <a href="index.html">Accueil</a> &gt; Energy'Lab – Présentation
+    </div>
+
+    <section class="hero">
+        <div class="hero-tag">Plateforme technologique</div>
+        <div class="hero-title">Energy'Lab : tableau de bord et cartographie</div>
+        <div class="hero-meta">
+            Mise à jour le <span id="last-update-date"></span>
+        </div>
+    </section>
+
+    <!-- Image principale (à remplacer par ta vraie image) -->
+    <div class="main-image">
+        <img src="img/energylab-placeholder.jpg" alt="Vue d'ensemble de l'Energy'Lab">
+    </div>
+
+    <article class="article">
+        <h2>Qu'est-ce que ce projet&nbsp;?</h2>
+        <p>
+            Ce site présente une vue globale de la plateforme Energy'Lab et des systèmes qui la composent :
+            plan 3D du bâtiment, inventaire des équipements par pièce, capteurs installés et suivi
+            des éventuelles erreurs de fonctionnement.
+        </p>
+
+        <p>
+            L'objectif est de fournir un tableau de bord lisible pour :
+        </p>
+        <ul>
+            <li>Comprendre rapidement la structure de la plateforme (cartographie 3D).</li>
+            <li>Lister les éléments matériels par salle (inventaire).</li>
+            <li>Consulter les valeurs actuelles des capteurs.</li>
+            <li>Analyser les erreurs sur des périodes définies.</li>
+        </ul>
+
+        <h2>Objectifs principaux</h2>
+        <ul>
+            <li>Centraliser l'information sur une interface unique.</li>
+            <li>Relier les données de capteurs à la position physique dans le bâtiment.</li>
+            <li>Faciliter le diagnostic en cas de dysfonctionnement.</li>
+        </ul>
+
+        <h2 id="organisation">Organisation des pages</h2>
+        <p>
+            La navigation en haut de page permet d'accéder aux différentes vues :
+        </p>
+        <ul>
+            <li><strong>Plan 3D</strong> : visualisation globale du bâtiment et des zones.</li>
+            <li><strong>Inventaire</strong> : liste des équipements par salle.</li>
+            <li><strong>Capteurs</strong> : liste des capteurs et de leurs valeurs actuelles.</li>
+            <li><strong>Erreurs</strong> : historique filtrable des erreurs de capteurs.</li>
+        </ul>
+    </article>
+</main>
+
+<footer id="contact-footer" class="site-footer">
+    <div class="page-wrapper">
+        <p>
+            Pour toute question sur le projet Energy'Lab, merci de contacter l'équipe pédagogique EPF
+            ou le référent de la plateforme.
+        </p>
+    </div>
+</footer>
+
+<script>
+// Mise à jour automatique de la date "Mise à jour le"
+(function () {
+    const el = document.getElementById('last-update-date');
+    if (!el) return;
+    const now = new Date();
+    const jour = String(now.getDate()).padStart(2, '0');
+    const mois = String(now.getMonth() + 1).padStart(2, '0');
+    const annee = now.getFullYear();
+    el.textContent = `${jour}/${mois}/${annee}`;
+})();
+</script>
+
+</body>
+</html>

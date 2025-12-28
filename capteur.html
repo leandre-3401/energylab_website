@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Energy'Lab – Détail capteur</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="brand">EPF – Energy'Lab (projet étudiant)</div>
+    <div><a href="#contact-footer">Contact</a></div>
+</div>
+
+<header class="site-header">
+    <div class="site-header-inner">
+        <div class="logo-title logo-title-double">
+            <img src="img/logo-epf.png" alt="Logo EPF" class="logo-epf">
+            <div class="logo-center-text">
+                <div class="logo-text-main">Energy'Lab</div>
+                <div class="logo-text-sub">Plateforme technologique – Projet de suivi</div>
+            </div>
+            <img src="img/logo-energylab.jpg" alt="Logo Energy Lab" class="logo-energylab">
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html">Présentation</a>
+            <a href="plan3d.html">Plan 3D</a>
+            <a href="inventaire.html">Inventaire</a>
+            <a href="capteurs.html" class="active">Capteurs</a>
+            <a href="erreurs.html">Erreurs</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-wrapper">
+    <div class="breadcrumb">
+        <a href="index.html">Accueil</a> &gt;
+        <a href="capteurs.html">Capteurs</a> &gt;
+        <span id="breadcrumb-sensor-label">Détail</span>
+    </div>
+
+    <section class="hero">
+        <div class="hero-tag">Capteurs</div>
+        <div class="hero-title" id="hero-title">Détail capteur</div>
+        <div class="hero-meta" id="hero-meta"></div>
+        <div id="loading-capteurs"></div>
+        <div id="capteurs-stats"></div>
+
+    </section>
+
+    <article class="article">
+        <h2>Informations des capteurs sélectionnés</h2>
+
+        <div id="sensor-cards" class="sensor-info-grid">
+            <!-- cartes capteurs ajoutées par JS -->
+        </div>
+
+        <h2 style="margin-top:2rem;">Historique des mesures</h2>
+
+        <div class="chart-filters chart-filters-capteurs">
+            <div class="filter-group">
+                <label for="range-select"><strong>Période</strong></label>
+                <select id="range-select">
+                    <option value="24h">Dernières 24 heures</option>
+                    <option value="7d">7 derniers jours</option>
+                    <option value="30d">30 derniers jours</option>
+                    <option value="1y">1 an</option>
+                    <option value="all" selected>Toujours</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="sensorChart"></canvas>
+        </div>
+
+        <p id="sensor-chart-empty" class="helper-text" style="display:none;">
+            Aucune mesure disponible pour la période sélectionnée.
+        </p>
+    </article>
+</main>
+
+<footer id="contact-footer" class="site-footer">
+    <div class="page-wrapper">
+        <p></p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/capteur-detail.js"></script>
+
+</body>
+</html>

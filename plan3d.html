@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Energy'Lab – Plan 3D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Styles globaux -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Styles ThatOpen UI -->
+    <link rel="stylesheet" href="https://unpkg.com/@thatopen/ui/dist/style.css">
+</head>
+<body>
+
+<!-- Bandeau haut -->
+<div class="top-bar">
+    <div class="brand">EPF – Energy'Lab (projet étudiant)</div>
+    <div><a href="#contact-footer">Contact</a></div>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+    <div class="site-header-inner">
+        <div class="logo-title logo-title-double">
+            <img src="img/logo-epf.png" alt="EPF" class="logo-epf">
+
+            <div class="logo-center-text">
+                <div class="logo-text-main">Energy'Lab</div>
+                <div class="logo-text-sub">Plateforme technologique – Suivi & Analyse</div>
+            </div>
+
+            <img src="img/logo-energylab.png" alt="EnergyLab" class="logo-energylab">
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html">Présentation</a>
+            <a href="plan3d.html" class="active">Plan 3D</a>
+            <a href="inventaire.html">Inventaire</a>
+            <a href="capteurs.html">Capteurs</a>
+            <a href="erreurs.html">Erreurs</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Main -->
+<main class="page-wrapper">
+
+    <div class="breadcrumb">
+        <a href="index.html">Accueil</a> &gt; <span>Plan 3D</span>
+    </div>
+
+    <section class="hero">
+        <div class="hero-tag">PLAN 3D</div>
+        <div class="hero-title">Visualisation du bâtiment</div>
+        <div class="hero-meta">Maquette numérique IFC – Vision 3D interactive</div>
+    </section>
+
+    <section class="article">
+
+        <h2>Maquette numérique IFC de l’Energy’Lab</h2>
+        <p>
+            Naviguez dans le bâtiment en 3D, inspectez les éléments, consultez les propriétés IFC,
+            activez le mode X-Ray, la découpe 3D, ou mesurez des distances directement dans la scène.
+        </p>
+
+        <!-- Barre d'actions améliorée -->
+        <div class="viewer-header-actions">
+
+            <button id="btn-load-ifc" class="action-btn primary">Charger IFC</button>
+
+            <button id="btn-import-frag" class="action-btn">Importer .frag</button>
+            <button id="btn-export-frag" class="action-btn">Exporter .frag</button>
+            <button id="btn-dispose" class="action-btn">Réinitialiser</button>
+
+            <button id="btn-show-props" class="action-btn">Propriétés</button>
+            <button id="btn-isolate" class="action-btn">Isoler</button>
+            <button id="btn-showall" class="action-btn">Tout afficher</button>
+            <button id="btn-toggle" class="action-btn">Visibilité</button>
+
+            <button id="btn-xray" class="action-btn">X-Ray</button>
+            <button id="btn-measure" class="action-btn">Mesure</button>
+            <button id="btn-section" class="action-btn">Découpe</button>
+            <button id="btn-fit" class="action-btn">Recentrer</button>
+
+            <button id="btn-classifier" class="action-btn">Classifier</button>
+            <button id="btn-world" class="action-btn">Monde</button>
+
+        </div>
+
+        <!-- Zone Viewer IFC -->
+        <section class="viewer-section">
+            <div id="viewer-container" class="bim-viewer"></div>
+        </section>
+
+    </section>
+</main>
+
+<!-- Footer -->
+<footer id="contact-footer" class="site-footer">
+    <div class="footer-content">
+        <p>Visualiseur BIM développé pour Energy'Lab – EPF Montpellier</p>
+        <div class="footer-links">
+            <a href="mailto:maxime.zissler@epfedu.fr">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Script TypeScript compilé par Vite -->
+<script type="module" src="/src/viewer/index.ts"></script>
+
+</body>
+</html>

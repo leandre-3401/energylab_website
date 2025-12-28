@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Energy'Lab – Éléments par pièce</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="brand">EPF – Energy'Lab (projet étudiant)</div>
+    <div><a href="#contact-footer">Contact</a></div>
+</div>
+
+<header class="site-header">
+    <div class="site-header-inner">
+        <div class="logo-title logo-title-double">
+            <img src="img/logo-epf.png" alt="Logo EPF" class="logo-epf">
+            <div class="logo-center-text">
+                <div class="logo-text-main">Energy'Lab</div>
+                <div class="logo-text-sub">Plateforme technologique – Projet de suivi</div>
+            </div>
+            <img src="img/logo-energylab.jpg" alt="Logo Energy Lab" class="logo-energylab">
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html">Présentation</a>
+            <a href="plan3d.html">Plan 3D</a>
+            <a href="inventaire.html" class="active">Inventaire</a>
+            <a href="capteurs.html">Capteurs</a>
+            <a href="erreurs.html">Erreurs</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-wrapper">
+    <div class="breadcrumb">
+        <a href="index.html">Accueil</a> &gt; Inventaire des pièces
+    </div>
+
+    <section class="hero">
+        <div class="hero-tag">Inventaire</div>
+        <div class="hero-title">Éléments et équipements par pièce</div>
+        <div class="hero-meta">Vue type “Inventaire”</div>
+    </section>
+
+    <article class="article">
+        <h2>Liste des principaux éléments</h2>
+
+        <!-- FILTRES INVENTAIRE (connectés au JSON) -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label for="search-inventaire">Recherche (pièce / élément / type)</label>
+                <input id="search-inventaire" type="text" placeholder="Filtrer...">
+            </div>
+
+            <div class="filter-group">
+                <label for="room-inventaire">Pièce</label>
+                <select id="room-inventaire">
+                    <option value="all">Toutes les pièces</option>
+                    <!-- Options générées automatiquement via js/inventaire.js à partir de "Localisation" -->
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="type-inventaire">Type</label>
+                <select id="type-inventaire">
+                    <option value="all">Tous les types</option>
+                    <!-- Options générées automatiquement via js/inventaire.js à partir de "Catégorie"/"Categorie" -->
+                </select>
+            </div>
+        </div>
+
+        <div class="table-block">
+            <table id="table-inventaire">
+                <thead>
+                    <!-- En-têtes de colonnes générés automatiquement à partir des clés du JSON -->
+                </thead>
+                <tbody>
+                    <!-- Lignes générées automatiquement à partir de data/inventaire.json -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Barre export + pagination -->
+        <div class="list-footer-bar">
+            <button id="export-inventaire-csv" class="btn-secondary">
+                Exporter l’inventaire filtré (CSV)
+            </button>
+
+            <div id="pagination-inventaire" class="pagination-bar">
+                <button id="prev-page-inventaire" class="btn-secondary">Précédent</button>
+                <span id="page-info-inventaire">Page 1 / 1</span>
+                <button id="next-page-inventaire" class="btn-secondary">Suivant</button>
+            </div>
+        </div>
+
+        <p class="helper-text">
+            Cette table est remplie automatiquement à partir d’un fichier JSON d’inventaire.
+            Un clic sur une ligne ouvre la fiche détaillée de l’équipement.
+        </p>
+    </article>
+</main>
+
+<footer id="contact-footer" class="site-footer">
+    <div class="page-wrapper">
+        <p>
+            Pour mettre à jour l’inventaire, tu pourras connecter cette page à ton outil de gestion (CSV, base SQL, API…).
+        </p>
+    </div>
+</footer>
+
+<!-- js/inventaire.js gère : chargement JSON, filtres, pagination, clic sur les lignes -->
+<script src="js/inventaire.js"></script>
+
+</body>
+</html>

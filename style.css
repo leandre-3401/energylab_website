@@ -1,0 +1,1239 @@
+/* ===================== RESET ===================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --color-primary: #007bff;
+    --color-secondary: #6b7280;
+    --color-background: #f8f9fa;
+    --color-text-dark: #111827;
+    --color-border: #e5e7eb;
+    --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--color-background);
+    color: var(--color-text-dark);
+}
+
+/* ===================== TOP BAR ===================== */
+.top-bar {
+    background: #111827;
+    color: #fff;
+    padding: 0.5rem 1.5rem;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar .brand {
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.top-bar a {
+    color: #fff;
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+.top-bar a:hover {
+    opacity: 1;
+}
+
+/* ===================== HEADER / NAV ===================== */
+.site-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.site-header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Logos */
+.logo-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.logo-title-double {
+    gap: 2rem;
+}
+
+.logo-epf,
+.logo-energylab {
+    height: 55px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-center-text {
+    text-align: center;
+}
+
+.logo-text-main {
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.logo-text-sub {
+    font-size: 1rem;
+    color: var(--color-secondary);
+}
+
+/* Nav */
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.main-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 1rem;
+    min-height: 40px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+    background: #f9fafb;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.main-nav a:hover {
+    background: #e5e7eb;
+}
+
+.main-nav a.active {
+    background: #007bff;
+    border-color: #007bff;
+    color: #fff;
+}
+
+/* ===================== LAYOUT ===================== */
+.page-wrapper {
+    max-width: 1100px;
+    margin: 1.5rem auto 3rem;
+    padding: 0 1.5rem;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 0.75rem;
+}
+
+.breadcrumb a {
+    color: #6b7280;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* Hero */
+.hero {
+    background: #111827;
+    color: #fff;
+    border-radius: 0.75rem;
+    padding: 1.8rem 1.8rem 1.4rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.85;
+    margin-bottom: 0.3rem;
+}
+
+.hero-title {
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.hero-meta {
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: auto -40px -80px auto;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle at center, #f97316 0, transparent 60%);
+    opacity: 0.3;
+}
+
+/* Bloc article (carte blanche) */
+.article {
+    background: #ffffff;
+    border-radius: 0.75rem;
+    padding: 1.5rem 1.6rem 2rem;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.article h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+}
+
+.article p {
+    margin-bottom: 1rem;
+    font-size: 0.96rem;
+    line-height: 1.5;
+}
+
+/* ===================== VIEWER IFC ===================== */
+.viewer-section {
+    margin-top: 0.5rem;
+}
+
+/* Carte contenant le viewer */
+.bim-viewer {
+    width: 100%;
+    height: 70vh;          /* adapte si besoin */
+    min-height: 500px;
+    background: #e9f2ff;   /* fond clair type “BIM viewer” */
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Le grid ThatOpen doit remplir le conteneur */
+#viewer-container bim-grid {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Sécurité : ne pas dépasser du bloc */
+#viewer-container bim-panel,
+#viewer-container canvas {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* ===================== FOOTER ===================== */
+.site-footer {
+    padding: 1.5rem 0;
+    border-top: 1px solid #e5e7eb;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.footer-links a {
+    color: #6b7280;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #111827;
+}
+
+.separator {
+    margin: 0 0.5rem;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+    .site-header-inner {
+        padding: 0.8rem 1rem;
+    }
+
+    .page-wrapper {
+        padding: 0 1rem;
+    }
+
+    .logo-epf,
+    .logo-energylab {
+        height: 45px;
+    }
+
+    .bim-viewer {
+        height: 60vh;
+        min-height: 380px;
+    }
+}
+/* =======================================
+   RESET
+======================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+/* Liens */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* =======================================
+   BANDEAU HAUT EPF
+======================================= */
+.top-bar {
+    background: #111827;
+    color: #fff;
+    padding: 0.5rem 1.5rem;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar .brand {
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.top-bar a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 1rem;
+    font-size: 0.8rem;
+}
+
+/* =======================================
+   HEADER / NAV
+======================================= */
+.site-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Centrage global du header */
+.site-header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Logo classique (compatibilité) */
+.logo-title {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    text-align: center;
+}
+
+.logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-mark img {
+    height: 55px;
+    width: auto;
+    display: block;
+}
+
+/* Double logo (EPF + Energy'Lab) */
+.logo-title-double {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    padding: 0.7rem 0;
+}
+
+.logo-epf,
+.logo-energylab {
+    height: 55px;
+    width: auto;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.logo-center-text {
+    text-align: center;
+}
+
+/* Textes du titre */
+.logo-text-main {
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.logo-text-sub {
+    font-size: 1rem;
+    color: #6b7280;
+}
+
+/* Navigation principale */
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.main-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.45rem 1rem;
+    min-height: 40px;
+
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+    background: #f9fafb;
+
+    line-height: 1;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.main-nav a:hover {
+    background: #e5e7eb;
+}
+
+.main-nav a.active {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: #fff;
+}
+
+/* =======================================
+   LAYOUT / CONTENU
+======================================= */
+.page-wrapper {
+    max-width: 1100px;
+    margin: 1.5rem auto 3rem;
+    padding: 0 1.5rem;
+}
+
+/* Fil d’Ariane */
+.breadcrumb {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 0.75rem;
+}
+
+.breadcrumb a {
+    color: #6b7280;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* Bandeau titre (hero) */
+.hero {
+    background: #111827;
+    color: white;
+    border-radius: 0.75rem;
+    padding: 1.8rem 1.8rem 1.4rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.85;
+    margin-bottom: 0.3rem;
+}
+
+.hero-title {
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.hero-meta {
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+/* Effet décoratif */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: auto -40px -80px auto;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle at center, #f97316 0, transparent 60%);
+    opacity: 0.3;
+}
+
+/* Image principale (page index) */
+.main-image {
+    margin: 1.2rem 0 1.8rem;
+    background: #e5e7eb;
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.main-image img {
+    width: 100%;
+    display: block;
+}
+
+/* Bloc article (contenu principal) */
+.article {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 1.5rem 1.6rem 2rem;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.article h2 {
+    font-size: 1.2rem;
+    margin-top: 1.2rem;
+    margin-bottom: 0.6rem;
+    color: #111827;
+}
+
+.article p {
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+    font-size: 0.96rem;
+}
+
+.article ul {
+    padding-left: 1.1rem;
+    margin-bottom: 0.8rem;
+}
+
+.article li {
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+}
+
+/* =======================================
+   TABLEAUX (inventaire / capteurs / erreurs)
+======================================= */
+.table-block {
+    margin-top: 1rem;
+}
+
+.table-block table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.table-block thead {
+    background: #f3f4f6;
+}
+
+.table-block th,
+.table-block td {
+    border: 1px solid #e5e7eb;
+    padding: 0.55rem 0.5rem;
+    text-align: left;
+}
+
+.table-block th {
+    font-weight: 600;
+    color: #111827;
+}
+
+/* =======================================
+   BARRES DE FILTRE / LISTES
+======================================= */
+.filter-bar {
+    margin: 0.8rem 0 0.6rem;
+    font-size: 0.9rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+
+    padding: 0.8rem 1rem;
+    background: #f9fafb;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 180px;
+}
+
+.filter-group label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #4b5563;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.5rem;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    font-size: 0.9rem;
+}
+
+/* Barre export + pagination sous tableau */
+.list-footer-bar {
+    margin-top: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+}
+
+.pagination-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* =======================================
+   PLACEHOLDER PLAN 3D (si besoin)
+======================================= */
+.plan3d-box {
+    margin-top: 1rem;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    border-radius: 0.75rem;
+    border: 2px dashed #d1d5db;
+    background: #f9fafb;
+    font-style: italic;
+    color: #6b7280;
+}
+
+/* =======================================
+   FPS – Style Harmonisé / PLAN 3D
+======================================= */
+
+/* Conteneur boutons plein écran + étages */
+.fps-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+/* Bouton principal (Plein écran) */
+.btn-dark {
+    padding: 0.55rem 1.1rem;
+    border-radius: 0.55rem;
+    background: #111827;
+    border: 1px solid #0f172a;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-dark:hover {
+    background: #1f2937;
+}
+
+/* Groupe de boutons pour les étages */
+.floor-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Chips réutilisables */
+.btn-chip {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    color: #374151;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-chip:hover {
+    background: #e5e7eb;
+}
+
+/* Bloc de texte d’aide FPS */
+.fps-help {
+    font-size: 0.92rem;
+    color: #4b5563;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+
+    background: #f3f4f6;
+    padding: 1rem 1.1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+}
+
+/* Conteneur canvas Babylon */
+.babylon-container {
+    width: 100%;
+    height: 460px;
+    border-radius: 12px;
+    background: #e5e7eb;
+    overflow: hidden;
+    border: 1px solid #d1d5db;
+}
+
+#renderCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ========================= */
+/*  Widget d'aide FPS       */
+/* ========================= */
+
+#fps-fullscreen-container {
+    position: relative;
+}
+
+/* Widget global (caché par défaut) */
+.fps-widget {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 20;
+    display: none;
+}
+
+/* Quand on est "en jeu" (pointer lock) */
+.fps-widget-visible {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+}
+
+/* Bouton ? */
+.fps-widget-toggle {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    background: #111827;
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* Panneau d'aide */
+.fps-widget-panel {
+    max-width: 220px;
+    padding: 0.75rem 0.9rem;
+    background: rgba(17, 24, 39, 0.92);
+    color: #e5e7eb;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(55, 65, 81, 0.9);
+    font-size: 0.85rem;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.6);
+
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.fps-widget-panel h3 {
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+.fps-widget-panel ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.fps-widget-panel li {
+    margin-bottom: 0.15rem;
+}
+
+/* Panneau ouvert */
+.fps-widget-panel.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Responsive : décaler un peu en mobile */
+@media (max-width: 768px) {
+    .fps-widget {
+        right: 1rem;
+        top: 4rem;
+    }
+}
+
+/* =======================================
+   GRAPHIQUES (Capteurs) + DÉTAIL CAPTEUR
+======================================= */
+
+.btn-secondary {
+    padding: 0.3rem 0.8rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.helper-text {
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.warning-text {
+    font-size: 0.85rem;
+    color: #b91c1c;
+}
+
+/* Bloc filtres de graphe (global) */
+.chart-filters {
+    margin-top: 0.9rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+
+    padding: 0.9rem 1rem;
+    background: #f9fafb;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+}
+
+/* Variante pour page capteur : minimum pour la période */
+.chart-filters-capteurs .filter-group {
+    min-width: 190px;
+}
+
+.chart-sensor-panel {
+    flex: 1;
+    min-width: 220px;
+}
+
+.chart-sensor-panel input[type="text"] {
+    width: 100%;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.85rem;
+    margin: 0.25rem 0 0.35rem;
+    border-radius: 0.5rem;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+}
+
+/* Checkboxes liste capteurs (capteurs.html) */
+.sensor-checkbox-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 6px;
+}
+
+.sensor-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Grille de cartes capteurs (capteur.html) */
+.sensor-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.sensor-card {
+    background: #f9fafb;
+    border-radius: 0.9rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
+    font-size: 0.9rem;
+}
+
+.sensor-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+}
+
+.sensor-card ul {
+    list-style: none;
+    color: #374151;
+}
+
+.sensor-card li + li {
+    margin-top: 0.25rem;
+}
+
+.sensor-card strong {
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Conteneur du graphique */
+.chart-container {
+    margin-top: 0.5rem;
+    height: 320px;
+    background: #f9fafb;
+    border-radius: 0.9rem;
+    border: 1px solid #e5e7eb;
+    padding: 0.75rem;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    max-width: 100%;
+    height: 100% !important;
+}
+
+/* Bandeaux d'information (chargement + stats capteurs) */
+.info-banner {
+    margin: 0.5rem 0 0.75rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    border-radius: 0.375rem;
+    background: #eef2ff;
+    color: #1e293b;
+    border-left: 4px solid #4f46e5;
+}
+
+/* Variante pour les stats (optionnel) */
+#capteurs-stats {
+    background: #ecfdf3;
+    border-left-color: #16a34a;
+}
+
+/* Barre de progression du chargement des mesures */
+.loading-bar-container {
+    margin-top: 0.25rem;
+    width: 100%;
+    max-width: 400px;
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    width: 0;
+    background: #4f46e5;
+    transition: width 0.2s ease-out;
+}
+
+/* =======================================
+   FOOTER
+======================================= */
+.site-footer {
+    margin-top: 3rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid #e5e7eb;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* =======================================
+   IFC VIEWER – LAYOUT ET STYLES
+======================================= */
+
+.ifc-viewer-layout {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.ifc-viewer-main {
+    flex: 2;
+    min-width: 0;
+}
+
+.ifc-sidepanel {
+    flex: 1;
+    min-width: 260px;
+    max-width: 340px;
+    background: #f9fafb;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    font-size: 0.9rem;
+}
+
+.ifc-sidepanel h3 {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.ifc-sidepanel p,
+.ifc-sidepanel td,
+.ifc-sidepanel th {
+    font-size: 0.9rem;
+}
+
+/* Tableau de propriétés */
+.props-table {
+    max-height: 380px;
+    overflow: auto;
+}
+
+.props-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.props-table th,
+.props-table td {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0.3rem 0.25rem;
+    text-align: left;
+}
+
+.props-table th {
+    font-weight: 600;
+    color: #374151;
+    width: 40%;
+}
+
+/* Zone 3D */
+.ifc-canvas-container {
+    width: 100%;
+    height: 480px;
+    background: #e5e7eb;
+    border-radius: 0.75rem;
+    border: 1px solid #d1d5db;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Toolbar au-dessus du viewer */
+.ifc-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    padding: 0.6rem 0.7rem;
+    background: #f9fafb;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    font-size: 0.85rem;
+}
+
+.ifc-toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+/* Input fichier masqué + label stylé */
+.ifc-viewer-main input[type="file"],
+#file-input {
+    display: none;
+}
+
+.ifc-file-label {
+    cursor: pointer;
+}
+
+/* Range clipping */
+.ifc-viewer-main input[type="range"],
+#clipping {
+    width: 160px;
+}
+
+/* Résultat de mesure */
+.ifc-measure-result {
+    font-size: 0.85rem;
+    color: #4b5563;
+}
+
+/* Bouton mesure actif */
+#measure-btn.active {
+    background: #111827;
+    border-color: #111827;
+    color: #fff;
+}
+
+/* Responsive global + IFC */
+@media (max-width: 900px) {
+    .ifc-viewer-layout {
+        flex-direction: column;
+    }
+
+    .ifc-sidepanel {
+        max-width: 100%;
+    }
+
+    .ifc-canvas-container {
+        height: 360px;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-header-inner {
+        padding: 0.8rem 1rem;
+    }
+
+    .page-wrapper {
+        padding: 0 1rem;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        row-gap: 0.25rem;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .chart-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .list-footer-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .top-bar .brand {
+        font-size: 0.8rem;
+    }
+
+    .logo-title-double {
+        gap: 1rem;
+    }
+
+    .logo-epf,
+    .logo-energylab {
+        height: 45px;
+    }
+
+    .table-block {
+        overflow-x: auto;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+}
+/* ========================================================================
+   BARRE D’ACTIONS 3D — STYLE PRO
+========================================================================= */
+
+.viewer-header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.action-btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    background: #1f2937; /* gris foncé pro */
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.15s ease-in-out;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+
+.action-btn:hover {
+    background: #374151;
+    transform: translateY(-1px);
+}
+
+.action-btn:active {
+    background: #111827;
+    transform: translateY(0px);
+}
+
+/* Bouton spécial */
+.action-btn.primary {
+    background: #2563eb;
+}
+.action-btn.primary:hover {
+    background: #1d4ed8;
+}
+.action-btn.primary:active {
+    background: #1e40af;
+}
